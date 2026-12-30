@@ -47,3 +47,16 @@ const {
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
+
+<!-- Cloudflare Web Analytics: only count the public site, not local previews. -->
+<script is:inline>
+    (function () {
+        if (window.location.hostname !== "www.yunxin.org") return;
+        if (document.querySelector("script[data-cf-beacon]")) return;
+        var beacon = document.createElement("script");
+        beacon.type = "module";
+        beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        beacon.setAttribute("data-cf-beacon", '{"token":"6d9c1a92f2ec451c8f78b00f1d1948d5"}');
+        document.head.appendChild(beacon);
+    })();
+</script>
